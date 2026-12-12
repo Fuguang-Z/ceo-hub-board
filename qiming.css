@@ -1,0 +1,796 @@
+/* hallmark: v2.0.0 | scope: app-screen | mode: operate-read | system: tianshu-dark-tokens */
+/* critique: 对齐天枢深色令牌与统一页头，杜绝嵌套卡片、眉标与紫色渐变，兼顾 1440/768/390/320 视口可读性与无障碍 */
+/* 启明 · 伴生进化（D68）：主导 Agent 主动建议、保密个人画像、长期伴生记忆与无损交接舱 */
+
+:root {
+  --qm-surface-subtle: color-mix(in srgb, var(--bg2) 82%, var(--card));
+  --qm-ceo-tint: color-mix(in srgb, var(--ceo) 10%, transparent);
+  --qm-ceo-border: color-mix(in srgb, var(--ceo) 36%, var(--line));
+  --qm-ok-tint: color-mix(in srgb, var(--ok) 14%, transparent);
+  --qm-ok-border: color-mix(in srgb, var(--ok) 40%, var(--line));
+  --qm-warn-tint: color-mix(in srgb, var(--warn) 14%, transparent);
+  --qm-warn-border: color-mix(in srgb, var(--warn) 42%, var(--line));
+  --qm-accent-tint: color-mix(in srgb, var(--accent) 14%, transparent);
+  --qm-accent-border: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+
+#view-qiming {
+  min-width: 0;
+}
+
+/* ── 顶层子导航（四段式）── */
+.qm-subnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg2);
+}
+
+.qm-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.qm-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.qm-subtab:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+}
+
+.qm-subtab[aria-selected="true"] {
+  color: var(--text);
+  background: var(--card);
+  border-color: var(--qm-ceo-border);
+}
+
+.qm-subtab:focus-visible,
+.qm-chip-btn:focus-visible,
+.qm-btn:focus-visible,
+.qm-input:focus-visible,
+.qm-textarea:focus-visible,
+.qm-select:focus-visible {
+  outline: 2px solid var(--ceo);
+  outline-offset: 2px;
+}
+
+.qm-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--qm-ceo-tint);
+  color: var(--ceo);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.qm-privacy-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--qm-ok-border);
+  background: var(--qm-ok-tint);
+  color: var(--ok);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.qm-privacy-tag svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* ── 通用按钮与筛选 ── */
+.qm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.qm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qm-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+
+.qm-chip-btn:hover {
+  color: var(--text);
+  border-color: var(--line2);
+}
+
+.qm-chip-btn.is-active {
+  color: var(--ceo);
+  border-color: var(--qm-ceo-border);
+  background: var(--qm-ceo-tint);
+}
+
+.qm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 13px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+
+.qm-btn:hover:not(:disabled) {
+  border-color: var(--qm-ceo-border);
+  color: var(--ceo);
+  background: var(--qm-ceo-tint);
+}
+
+.qm-btn:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+.qm-btn-primary {
+  border-color: var(--qm-ceo-border);
+  background: color-mix(in srgb, var(--ceo) 18%, var(--bg2));
+  color: var(--text);
+}
+
+.qm-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ceo) 26%, var(--bg2));
+  color: var(--text);
+}
+
+.qm-btn-ok {
+  border-color: var(--qm-ok-border);
+  color: var(--ok);
+}
+
+.qm-btn-ok:hover:not(:disabled) {
+  background: var(--qm-ok-tint);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.qm-btn-danger {
+  border-color: color-mix(in srgb, var(--err) 36%, var(--line));
+  color: color-mix(in srgb, var(--err) 86%, var(--text));
+}
+
+.qm-btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--err) 14%, transparent);
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.qm-btn-sm {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.qm-btn.is-selected {
+  border-color: var(--ceo);
+  background: var(--qm-ceo-tint);
+  color: var(--ceo);
+}
+
+/* ── 主从两栏布局（主动建议流 + 进化侧栏）── */
+.qm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 16px;
+  align-items: start;
+}
+
+.qm-main-col,
+.qm-side-col {
+  min-width: 0;
+}
+
+/* ── 建议流列表（扁平单层，无嵌套卡片）── */
+.qm-adv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qm-adv {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  transition: border-color .15s ease;
+}
+
+.qm-adv:hover {
+  border-color: var(--line2);
+}
+
+.qm-adv.is-highlight {
+  border-color: var(--ceo);
+}
+
+.qm-adv-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.qm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.qm-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--muted);
+}
+
+.qm-tag-high {
+  border-color: var(--qm-warn-border);
+  background: var(--qm-warn-tint);
+  color: var(--warn);
+}
+
+.qm-tag-medium {
+  border-color: var(--qm-ceo-border);
+  background: var(--qm-ceo-tint);
+  color: var(--ceo);
+}
+
+.qm-tag-exploratory {
+  border-color: var(--qm-accent-border);
+  background: var(--qm-accent-tint);
+  color: var(--accent);
+}
+
+.qm-tag-ok {
+  border-color: var(--qm-ok-border);
+  background: var(--qm-ok-tint);
+  color: var(--ok);
+}
+
+.qm-adv-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.38;
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.qm-adv-thesis {
+  margin: 0 0 10px;
+  max-width: 72ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.qm-adv-reasoning {
+  margin: 0 0 12px;
+  max-width: 74ch;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.qm-actions-list {
+  margin: 0 0 12px;
+  padding: 0 0 0 18px;
+  max-width: 74ch;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.qm-actions-list li {
+  margin-bottom: 4px;
+}
+
+.qm-question {
+  margin: 12px 0 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--qm-ceo-border);
+  background: var(--qm-surface-subtle);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.qm-question strong {
+  color: var(--ceo);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.qm-respond {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qm-respond-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.qm-note-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.qm-input,
+.qm-textarea,
+.qm-select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.qm-textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.qm-feedback {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: -4px 0 12px;
+  color: var(--muted);
+}
+
+.qm-feedback:empty { display: none; }
+.qm-feedback.is-ok { color: var(--ok); }
+.qm-feedback.is-err { color: var(--err); }
+
+/* ── 侧栏（进化脉搏 + 待回应反问）── */
+.qm-side-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.qm-side-panel h3 {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.qm-northstar {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.qm-stat-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.qm-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.qm-stat-row b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.qm-q-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qm-q-link {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.qm-q-link:hover {
+  border-color: var(--qm-ceo-border);
+  background: var(--qm-ceo-tint);
+}
+
+.qm-q-link small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* ── 内联表单（新增建议 / 画像 / 记忆 / 交接信）── */
+.qm-form-box {
+  background: var(--card);
+  border: 1px solid var(--qm-ceo-border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.qm-form-box h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.qm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.qm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.qm-field.full {
+  grid-column: 1 / -1;
+}
+
+.qm-field label {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.qm-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ── 个人画像与长期记忆列表 ── */
+.qm-section-desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.qm-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qm-item-row {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.qm-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.qm-item-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.qm-item-body {
+  margin: 0 0 8px;
+  max-width: 74ch;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.qm-item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.qm-item-ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── 交接舱：主导谱系 + 10项自检 + 热交接信 ── */
+.qm-lineage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.qm-era {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.qm-era.is-current {
+  border-color: var(--ceo);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--ceo) 10%, var(--card)), var(--card) 65%);
+}
+
+.qm-era.is-future {
+  border-style: dashed;
+  border-color: var(--line2);
+}
+
+.qm-era-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.qm-era-period {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qm-era-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.qm-handover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.qm-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qm-checklist li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.qm-letter-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qm-letter-dl dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ceo);
+  margin-bottom: 4px;
+}
+
+.qm-letter-dl dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.qm-letter-dl ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.qm-status-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--qm-warn-border);
+  background: var(--qm-warn-tint);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.qm-method, .qm-drills { margin-top: 10px; }
+.qm-method summary, .qm-snapshot summary { color: var(--text); cursor: pointer; }
+.qm-method summary { font-size: 13px; }
+.qm-method p, .qm-checklist small, .qm-snapshot small {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.qm-method summary:focus-visible, .qm-snapshot summary:focus-visible { outline: 2px solid var(--ceo); outline-offset: 2px; }
+.qm-score-group, .qm-drills { display: flex; flex-wrap: wrap; gap: 6px; }
+.qm-score-group .qm-btn { flex: 1; min-width: 36px; }
+.qm-drills { gap: 16px; }
+.qm-drills b { font-variant-numeric: tabular-nums; }
+.qm-snapshots { margin-bottom: 16px; }
+.qm-snapshots .qm-item-head h3 { margin: 0; }
+.qm-snapshot { border-top: 1px solid var(--line); padding: 10px 0; overflow-wrap: anywhere; }
+.qm-snapshot small, .qm-checklist small { display: block; }
+.qm-snapshot .qm-letter-dl, .qm-snapshot form { margin-top: 12px; }
+.qm-snapshot form .qm-btn { margin-top: 8px; }
+.qm-checklist .qm-tag { flex-shrink: 0; }
+
+/* ── 响应式断点（平板、手机、320px 极窄屏）── */
+@media (max-width: 980px) {
+  .qm-layout,
+  .qm-handover-grid {
+    grid-template-columns: 1fr;
+  }
+  .qm-lineage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .qm-lineage,
+  .qm-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .qm-subtab,
+  .qm-btn {
+    min-height: 44px;
+  }
+  .qm-chip-btn {
+    min-height: 36px;
+  }
+  .qm-adv {
+    padding: 14px 14px;
+  }
+  .qm-note-row {
+    flex-direction: column;
+  }
+  .qm-note-row .qm-btn {
+    width: 100%;
+  }
+  .qm-privacy-tag {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qm-subtab,
+  .qm-chip-btn,
+  .qm-btn,
+  .qm-adv,
+  .qm-q-link {
+    transition: none;
+  }
+}

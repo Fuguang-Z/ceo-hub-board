@@ -1,0 +1,610 @@
+/* ── 扶摇 · 自由（freedom.js）：沿用天枢变量；股票红盈绿亏，工资类用主题青、蓝 ── */
+/* 11-04 发起人：工资类多色系、低饱和——税后天蓝（--ceo）、公积金雾金、税前中性灰；避开市场三项的青绿 #2dd4bf。
+   交易明细 |收益|>5% 用低饱和砖红 / 墨绿底（原表 FF5050 / 6AA343 的深色口径，只调色调）。 */
+#view-freedom { position: relative; --fy-pay: var(--ceo); --fy-fund: #c9a86a; --fy-gross: #3a4352; --fy-gross-edge: #5c6677;
+  --fy-tax: #64748b; --fy-up: var(--err); --fy-down: var(--ok);
+  /* 超 5% 深色底（11-04 发起人：盈亏列红绿字不改、底色要衬得出字）：本色压到页面底色上，比普通行更深更浓，红绿字仍清楚 */
+  --fy-deep-up: color-mix(in srgb, var(--fy-up) 30%, var(--bg)); --fy-deep-up-edge: color-mix(in srgb, var(--fy-up) 70%, transparent);
+  --fy-deep-down: color-mix(in srgb, var(--fy-down) 30%, var(--bg)); --fy-deep-down-edge: color-mix(in srgb, var(--fy-down) 70%, transparent);
+  /* 自由地图五档消费色阶（冷青到暖金，无紫调） */
+  --fy-map-1: #163a47; --fy-map-2: #1c4d64; --fy-map-3: #246182; --fy-map-4: #6c5e42; --fy-map-5: #9a743b;
+  --fy-map-stroke: #0e1624; --fy-map-hover: var(--ceo); --fy-map-anchor: var(--warn);
+  --fy-map-label: #e2ebf8; --fy-map-label-shadow: rgba(11, 15, 23, .88); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #view-freedom { --fy-fund: #a8843f; --fy-gross: #c3c9d3; --fy-gross-edge: #9aa3b2;
+  --fy-deep-up: color-mix(in srgb, var(--fy-up) 16%, var(--bg)); --fy-deep-down: color-mix(in srgb, var(--fy-down) 16%, var(--bg));
+  --fy-map-1: #d4eef4; --fy-map-2: #a3d7e8; --fy-map-3: #6bb6d6; --fy-map-4: #dcc79c; --fy-map-5: #c99d4e;
+  --fy-map-stroke: #ffffff; --fy-map-label: #172033; --fy-map-label-shadow: rgba(255, 255, 255, .9); } }
+#view-freedom h3 { font-size: 15px; line-height: 1.5; margin: 0 0 10px; }
+#view-freedom h3 small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.fy-up { color: var(--fy-up) !important; }
+.fy-down { color: var(--fy-down) !important; }
+.fy-mut { color: var(--muted); }
+
+/* 分段切换：滑动高亮块跟着选中项走 */
+.fy-seg { position: relative; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 14px;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; }
+.fy-seg button { position: relative; z-index: 1; font: inherit; border: 0; background: none; color: var(--muted); padding: 8px 6px; border-radius: 9px; cursor: pointer; transition: color .2s; }
+.fy-seg button:hover { color: var(--text); }
+.fy-seg button[aria-selected="true"] { color: var(--text); }
+.fy-pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px - (var(--n) - 1) * 4px) / var(--n));
+  transform: translateX(calc(var(--k) * (100% + 4px))); border-radius: 9px; background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line2), 0 0 18px color-mix(in srgb, var(--ceo) 14%, transparent); transition: transform .35s cubic-bezier(.3, .9, .3, 1); }
+.fy-seg.lg button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 10px 6px; }
+.fy-seg.lg b { font-size: 15px; letter-spacing: 1px; }
+.fy-seg.lg small { font-size: 11px; }
+.fy-seg.lg button[aria-selected="true"] b { color: var(--ceo); }
+.fy-seg.sub { max-width: 620px; }
+.fy-seg.sm { display: inline-flex; gap: 2px; padding: 2px; margin: 0; border-radius: 9px; }
+.fy-seg.sm button { padding: 4px 10px; font-size: 12.5px; border-radius: 7px; }
+.fy-seg.sm button[aria-pressed="true"] { background: var(--card); box-shadow: inset 0 0 0 1px var(--line2); }
+
+/* 首次轻入场，复访仅短暂提亮；数值从第一帧就是最终值。 */
+.fy-enter > *, .fy-enter .fy-pane > * { animation: fy-in .24s ease-out both; }
+.fy-swap { animation: fy-swap .18s ease-out both; }
+@keyframes fy-in { from { opacity: .82; transform: translateY(4px); } }
+@keyframes fy-swap { from { opacity: .9; } }
+
+.fy-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.fy-kpi { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.fy-kpi::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--ceo), transparent); opacity: .55; }
+.fy-kpi span { display: block; color: var(--muted); font-size: 12px; }
+.fy-kpi b { display: block; font-size: 23px; font-weight: 700; letter-spacing: -.3px; margin: 3px 0 2px; font-variant-numeric: tabular-nums; }
+.fy-kpi small { display: block; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.fy-kpis .fy-kpi:first-child { border-color: color-mix(in srgb, var(--ceo) 38%, var(--line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ceo) 6%, transparent), 0 0 26px color-mix(in srgb, var(--ceo) 10%, transparent); }
+
+/* 同行卡片等高，图表贴底对齐（10-30） */
+.fy-grid { display: grid; gap: 14px; align-items: stretch; }
+.fy-grid > .panel { display: flex; flex-direction: column; }
+.fy-grid > .panel > .fy-chart:last-child { margin-top: auto; }
+.fy-grid > .panel { margin-bottom: 14px; }
+.fy-grid.g21 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.fy-grid.g11 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.panel .fy-grid.g11 { align-items: start; }
+.fy-ph { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.fy-ph h3 { margin: 0; }
+.fy-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.fy-chips button { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
+.fy-chips button:hover { color: var(--text); border-color: var(--line2); }
+.fy-chips button:focus-visible { outline: 2px solid var(--ceo); outline-offset: 2px; }
+.fy-chips button[aria-selected="true"], .fy-chips button[aria-pressed="true"] { color: var(--ceo); border-color: color-mix(in srgb, var(--ceo) 55%, transparent); background: color-mix(in srgb, var(--ceo) 12%, transparent); }
+
+/* 图表 */
+.fy-chart { width: 100%; min-width: 0; overflow: hidden; }
+.fy-chart [data-tip]:focus-visible { outline: 2px solid var(--ceo); outline-offset: 1px; }
+.fy-chart svg { display: block; overflow: visible; }
+.fy-heat { overflow-x: auto; height: auto !important; padding-bottom: 4px; }
+.fy-heat svg { margin: 0 auto; }
+.fy-scroll-x { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; height: auto !important; overflow: visible; }
+.fy-scroll-x > svg { width: auto; flex-shrink: 0; }
+.fy-bar-scroll { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: var(--line2) var(--bg2); padding-bottom: 4px; }
+.fy-bar-scroll > svg { max-width: none; }
+.fy-bar-scroll:focus-visible { outline: 2px solid var(--ceo); outline-offset: 1px; }
+.fy-chart.dense { margin-top: 4px; }
+.fy-ax { fill: color-mix(in srgb, var(--muted) 88%, var(--text)); font-size: 11px; font-variant-numeric: tabular-nums; }
+.fy-hl { fill: var(--text); font-size: 12px; }
+.fy-dc { fill: var(--text); font-size: 17px; font-weight: 700; }
+.fy-gl { stroke: var(--line); stroke-dasharray: 2 4; }
+.fy-gl.zero { stroke: var(--line2); stroke-dasharray: none; }
+.fy-bar { transition: opacity .15s, filter .15s; }
+.fy-bar:hover, .fy-cell:hover, .fy-arc:hover { filter: brightness(1.3); }
+.fy-bar.pay { fill: var(--fy-pay); } .fy-bar.fund { fill: var(--fy-fund); } .fy-bar.gross { fill: var(--fy-gross); stroke: var(--fy-gross-edge); stroke-width: 1; } .fy-bar.ghost { fill: color-mix(in srgb, var(--muted) 34%, transparent); stroke: color-mix(in srgb, var(--muted) 75%, transparent); stroke-width: 1; }
+/* 工资类柱悬停只轻提亮，避免堆叠段一亮就像换了色（11-04 截图 2022 顶段即悬停态） */
+.fy-bar.pay:hover, .fy-bar.fund:hover, .fy-bar.gross:hover { filter: brightness(1.15); }
+.fy-bar.up { fill: var(--fy-up); } .fy-bar.down { fill: var(--fy-down); }
+.fy-bar.empty-score { fill: color-mix(in srgb, var(--muted) 26%, transparent); stroke: color-mix(in srgb, var(--muted) 42%, transparent); stroke-width: 1; }
+.fy-bar.up, .fy-bar.down { fill-opacity: .88; }
+.fy-bar-val { fill: var(--text); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+.fy-bar-val.muted { fill: var(--muted); font-weight: 500; }
+.fy-line { fill: none; stroke: var(--ceo); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ceo) 45%, transparent)); }
+.fy-line.alt { stroke: var(--fy-fund); stroke-width: 2; filter: none; }
+.fy-dot { fill: var(--bg); stroke: var(--ceo); stroke-width: 2; }
+.fy-dot.alt { stroke: var(--fy-fund); }
+.fy-flow { fill: var(--warn); stroke: var(--bg); stroke-width: 1.5; }
+.fy-hit { fill: transparent; }
+.fy-hit:hover { fill: color-mix(in srgb, var(--ceo) 8%, transparent); }
+.fy-arc { fill: none; } .fy-arc.pay { stroke: var(--fy-pay); } .fy-arc.fund { stroke: var(--fy-fund); } .fy-arc.tax { stroke: var(--fy-tax); }
+.fy-leg rect.pay { fill: var(--fy-pay); } .fy-leg rect.fund { fill: var(--fy-fund); } .fy-leg rect.tax { fill: var(--fy-tax); }
+.fy-leg text { fill: var(--text); font-size: 12px; }
+.fy-cell { fill-opacity: 1; }
+.fy-cell.up.tier-1, .fy-heat-scale .up.tier-1 { fill: #fac5c9; background: #fac5c9; }
+.fy-cell.up.tier-2, .fy-heat-scale .up.tier-2 { fill: #f8959d; background: #f8959d; }
+.fy-cell.up.tier-3, .fy-heat-scale .up.tier-3 { fill: #f56672; background: #f56672; }
+.fy-cell.up.tier-4, .fy-heat-scale .up.tier-4 { fill: #ff3447; background: #ff3447; }
+.fy-cell.down.tier-1, .fy-heat-scale .down.tier-1 { fill: #bee9cf; background: #bee9cf; }
+.fy-cell.down.tier-2, .fy-heat-scale .down.tier-2 { fill: #8edbb0; background: #8edbb0; }
+.fy-cell.down.tier-3, .fy-heat-scale .down.tier-3 { fill: #56cd8c; background: #56cd8c; }
+.fy-cell.down.tier-4, .fy-heat-scale .down.tier-4 { fill: #21c36b; background: #21c36b; }
+.fy-cell.flat, .fy-heat-scale .flat { fill: var(--line2); background: var(--line2); }
+.fy-heat-scale { display: grid; gap: 5px; font-size: 11px; color: var(--muted); }
+.fy-heat-scale > div { display: flex; align-items: center; gap: 8px; }
+.fy-heat-scale b { font-weight: 500; min-width: 24px; }
+.fy-heat-scale span, .fy-heat-scale small { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fy-heat-scale i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.fy-heat-scale small { margin-top: 2px; font-size: 11px; }
+.fy-legend { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+.fy-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.fy-legend i.up { background: var(--fy-up); } .fy-legend i.down { background: var(--fy-down); } .fy-legend i.flat { background: var(--line2); }
+.fy-chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+.fy-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fy-chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--ceo); }
+.fy-chart-legend .fund { background: var(--fy-fund); }
+.fy-chart-legend .pay { background: var(--fy-pay); }
+.fy-chart-legend .empty-score { background: color-mix(in srgb, var(--muted) 32%, transparent); border: 1px solid color-mix(in srgb, var(--muted) 50%, transparent); }
+.fy-chart-legend .gross { background: var(--fy-gross); border: 1px solid var(--fy-gross-edge); }
+.fy-chart-legend .ghost { background: color-mix(in srgb, var(--muted) 34%, transparent); border: 1px solid var(--muted); }
+.fy-chart-legend .up { background: var(--fy-up); } .fy-chart-legend .down { background: var(--fy-down); }
+.fy-chart-legend .line { height: 2px; width: 16px; }
+.fy-chart-legend .alt { background: var(--fy-fund); }
+.fy-chart-legend .flow { background: var(--warn); border-radius: 50%; }
+.fy-chart-note, .fy-scroll-hint { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 10px; }
+.fy-calendar-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; }
+.fy-calendar-foot .fy-scroll-hint { margin: 0; }
+/* 首次动画在 650ms 内完成；堆叠柱统一淡入，保持段与段相接。 */
+.fy-play .fy-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: fy-grow .45s cubic-bezier(.2, .9, .3, 1) both; animation-delay: calc(min(var(--i), 20) * 8ms); }
+.fy-play .fy-bar.neg { transform-origin: 50% 0; }
+.fy-play .fy-bar.h { transform-origin: 0 50%; animation-name: fy-grow-x; }
+.fy-play .fy-bar.stacked { animation: fy-fade .45s ease-out both; transform: none; }
+@keyframes fy-grow { from { transform: scaleY(0); } }
+@keyframes fy-grow-x { from { transform: scaleX(0); } }
+.fy-play .fy-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fy-draw .55s .05s ease-out forwards; }
+@keyframes fy-draw { to { stroke-dashoffset: 0; } }
+.fy-play .fy-area { animation: fy-fade .5s .05s both; }
+.fy-play .fy-dot, .fy-play .fy-flow { animation: fy-pop .25s both; animation-delay: calc(200ms + min(var(--i, 0), 20) * 8ms); transform-box: fill-box; transform-origin: center; }
+@keyframes fy-pop { from { transform: scale(0); opacity: 0; } }
+@keyframes fy-fade { from { opacity: 0; } }
+.fy-play .fy-arc { animation: fy-arc .45s cubic-bezier(.3, .8, .3, 1) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes fy-arc { from { stroke-dasharray: 0 var(--c); } }
+.fy-play .fy-leg { animation: fy-fade .3s both; animation-delay: calc(var(--i) * 50ms); }
+.fy-play .fy-cell { animation: fy-fade .25s both; animation-delay: calc(min(var(--i), 40) * 8ms); }
+
+/* 表格 */
+.fy-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fy-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.fy-table th { position: sticky; top: 0; background: var(--card); color: var(--muted); font-size: 12px; font-weight: 500; text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line2); white-space: nowrap; }
+/* 全局 style.css 把 td 顶对齐；扶摇表格行内容上下居中（发起人 10-30） */
+.fy-table td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: middle; }
+.fy-table th:first-child, .fy-table td:first-child { text-align: left; }
+.fy-table tbody tr { transition: background .15s; }
+.fy-table tbody tr:hover { background: color-mix(in srgb, var(--ceo) 5%, transparent); }
+.fy-table small { display: block; color: var(--muted); font-size: 11px; }
+.fy-table .fy-sum td { font-weight: 600; border-top: 1px solid var(--line2); border-bottom: 0; }
+.fy-table .fy-dim td { color: var(--muted); }
+.fy-trades td:nth-child(2), .fy-trades th:nth-child(2), .fy-trades td:nth-child(3), .fy-trades th:nth-child(3),
+.fy-trades td:nth-child(4), .fy-trades th:nth-child(4), .fy-trades td:nth-child(5), .fy-trades th:nth-child(5) { text-align: left; }
+.fy-trades td:nth-child(4), .fy-trades td:nth-child(5) { max-width: 180px; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 12px; }
+.fy-trades td:nth-child(3) { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.fy-trades .fy-row { cursor: pointer; }
+.fy-trades .fy-row > td { padding: 5px 8px; line-height: 1.25; }
+.fy-trades .fy-row > td:is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(6), :nth-child(7)) { text-align: center; }
+.fy-trades .fy-row small { font-size: 10.5px; line-height: 1.25; margin-top: 1px; }
+.fy-ledger td:nth-child(-n+4), .fy-ledger th:nth-child(-n+4) { text-align: left; }
+.fy-trades .fy-row.open { background: color-mix(in srgb, var(--ceo) 8%, transparent); }
+.fy-board-mobile { display: none; }
+.fy-board-editor { margin: 0 auto; width: 142px; max-width: 100%; white-space: normal; }
+.fy-board-controls { display: flex; align-items: center; gap: 4px; }
+.fy-board-controls input { box-sizing: border-box; width: 0; min-width: 0; flex: 1 1 0; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 5px; padding: 5px; }
+.fy-board-controls input:focus { outline: 2px solid color-mix(in srgb, var(--ceo) 50%, transparent); outline-offset: 1px; }
+.fy-board-controls .fy-save { padding: 5px 7px; border-radius: 5px; flex: none; }
+.fy-board-editor .fy-form-feedback { overflow-wrap: anywhere; }
+.fy-board-editor .fy-form-feedback:empty { display: none; }
+/* 无新开日占位行（11-03 发起人）：没有新建仓、只操作存量持仓的交易日也占一行，沿用原表「无新开」口径；
+   底色用原表中性填色（#EDEDED）在深色主题下的淡中性灰，不再偏蓝 */
+.fy-trades .fy-noop { cursor: default; }
+.fy-trades .fy-noop > td { color: var(--muted); background: color-mix(in srgb, #ededed 10%, transparent); }
+.fy-trades .fy-noop .fy-noop-cell b { color: var(--text); font-weight: 600; }
+.fy-trades .fy-noop .fy-noop-cell small { display: block; color: var(--muted); }
+.fy-day td { text-align: left !important; padding: 4px 8px; color: var(--ceo); font-size: 12px; font-weight: 600; border-bottom: 1px solid color-mix(in srgb, var(--ceo) 22%, var(--line)); white-space: nowrap; }
+.fy-day td span { color: var(--muted); font-weight: 400; }
+.fy-detail td { text-align: left !important; white-space: normal; background: var(--bg2); padding: 0; }
+.fy-detail > td > div { padding: 14px; animation: fy-in .18s both; }
+.fy-detail p { margin: 0 0 6px; line-height: 1.7; overflow-wrap: anywhere; }
+.fy-detail i { font-style: normal; color: var(--muted); margin-right: 6px; font-size: 12px; }
+.fy-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.fy-tools input, .fy-tools select { font: inherit; font-size: 13px; color: var(--text); background: var(--bg2); border: 1px solid var(--line2); border-radius: 8px; padding: 5px 10px; min-width: 0; }
+.fy-tools input { width: 200px; max-width: 100%; }
+.fy-tools input:focus, .fy-tools select:focus { outline: none; border-color: color-mix(in srgb, var(--ceo) 60%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ceo) 15%, transparent); }
+.fy-cnt { color: var(--muted); font-size: 12px; margin-left: auto; }
+.fy-pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.fy-pager.fy-pager-top { justify-content: flex-end; margin: 10px 0; }
+.fy-pager button { font: inherit; font-size: 12.5px; padding: 4px 14px; border-radius: 8px; border: 1px solid var(--line2); background: var(--bg2); color: var(--text); cursor: pointer; }
+.fy-pager button:disabled { opacity: .4; cursor: default; }
+.fy-mobile-list { display: none; }
+.fy-record { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fy-record:first-child { padding-top: 2px; }
+.fy-record:last-child { border-bottom: 0; padding-bottom: 0; }
+.fy-record-head, .fy-record-meta { display: flex; justify-content: space-between; gap: 10px; }
+.fy-record-head { font-size: 14px; }
+.fy-record-head > span, .fy-record-meta { font-size: 12px; color: var(--muted); }
+.fy-record-meta { margin-top: 4px; }
+.fy-record details summary { cursor: pointer; font-size: 12px; color: var(--ceo); padding: 6px 0 0; }
+.fy-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 12px 0 4px; }
+.fy-fields dt { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.fy-fields dd { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fy-eval-red { background: color-mix(in srgb, var(--fy-up) 15%, var(--card)); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--fy-up) 65%, transparent); }
+.fy-eval-green { background: color-mix(in srgb, var(--fy-down) 15%, var(--card)); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--fy-down) 65%, transparent); }
+/* 交易明细 |收益|>5%：名称格与收益格同一深色底；收益格保留红绿字（11-04 发起人），名称格为正文色 */
+.fy-trades td.fy-deep-red { background: var(--fy-deep-up); box-shadow: inset 3px 0 0 var(--fy-deep-up-edge); }
+.fy-trades td.fy-deep-green { background: var(--fy-deep-down); box-shadow: inset 3px 0 0 var(--fy-deep-down-edge); }
+.fy-trades td.fy-deep-red small, .fy-trades td.fy-deep-green small { color: color-mix(in srgb, var(--text) 75%, transparent); }
+.fy-day-head { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
+.fy-day-head .fy-score { color: var(--text); font-weight: 600; }
+.fy-day-head button { margin-left: auto; font: inherit; color: var(--ceo); border: 1px solid var(--line2); background: var(--bg2); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fy-trades .fy-day-head { flex-wrap: nowrap; gap: 8px; min-width: 0; line-height: 1.3; }
+.fy-trades .fy-day-head > b, .fy-trades .fy-day-head .fy-score, .fy-day-counts { flex-shrink: 0; }
+.fy-trades .fy-day-head button { padding: 2px 8px; min-height: 24px; flex-shrink: 0; }
+.fy-day-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+/* 模式内最佳机会（发起人 11-04 三次口径）：标签「模式内最佳机会：」和「无」跟日头前面的计数同灰（--muted）、不加粗；
+   只有当天真有命中（涨停或涨幅 ≥10%）时，命中内容才红字。needsReview 只进 title，不再染色。 */
+.fy-day-note.fy-day-best, .fy-chart-note .fy-day-best { color: var(--muted); font-weight: 400; }
+.fy-day-note.fy-day-best .fy-day-best-value.fy-best-hit,
+.fy-chart-note .fy-day-best .fy-day-best-value.fy-best-hit { color: var(--fy-up); font-weight: 400; }
+.fy-chart-note .fy-day-best + .fy-day-note { margin-left: 6px; }
+.fy-evaluations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.fy-evaluations > span { padding: 10px 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.fy-evaluations i { display: block; margin-bottom: 3px; }
+.fy-manual { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); max-width: 900px; }
+.fy-manual-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 12px; }
+.fy-manual-head b { font-size: 14px; }
+.fy-manual-head span, .fy-form-note, .fy-form-actions small { color: var(--muted); font-size: 12px; font-weight: 400; }
+.fy-manual label { display: grid; gap: 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.fy-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+.fy-manual input, .fy-manual textarea, .fy-manual select { font: inherit; font-size: 13px; width: 100%; min-width: 0; box-sizing: border-box; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 8px; padding: 9px 10px; }
+.fy-manual textarea { resize: vertical; line-height: 1.6; }
+.fy-manual :is(input, textarea, select):focus { outline: 2px solid color-mix(in srgb, var(--ceo) 50%, transparent); outline-offset: 1px; }
+/* 「是否重要」勾选（发起人 11-04）：勾选后该日总评在明细里红色加粗，未勾选白色 */
+/* 勾选框自成一套控件样式，配色跟天枢主色 --ceo 走，和「保存复盘」按钮同一套 */
+.fy-manual label.fy-important { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--text); cursor: pointer; }
+.fy-manual label.fy-important input[type="checkbox"] { appearance: none; -webkit-appearance: none;
+  display: inline-grid; place-content: center; width: 16px; height: 16px; flex: none; margin: 0; padding: 0;
+  box-sizing: border-box; border: 1px solid var(--line2); border-radius: 4px; background: transparent; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease; }
+.fy-manual label.fy-important input[type="checkbox"]:hover { border-color: color-mix(in srgb, var(--ceo) 55%, var(--line2)); }
+.fy-manual label.fy-important input[type="checkbox"]:checked {
+  border-color: color-mix(in srgb, var(--ceo) 70%, transparent);
+  background: color-mix(in srgb, var(--ceo) 22%, transparent); }
+.fy-manual label.fy-important input[type="checkbox"]:checked::after {
+  content: ""; width: 4px; height: 8px; margin-top: -2px;
+  border-right: 2px solid var(--ceo); border-bottom: 2px solid var(--ceo); transform: rotate(45deg); }
+.fy-manual label.fy-important input[type="checkbox"]:focus-visible { outline: 2px solid color-mix(in srgb, var(--ceo) 50%, transparent); outline-offset: 1px; }
+.fy-manual label.fy-important span { color: var(--muted); font-size: 11.5px; font-weight: 400; }
+.fy-form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.fy-save { font: inherit; padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--ceo) 45%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--ceo) 15%, var(--card)); color: var(--ceo); cursor: pointer; }
+.fy-save:disabled { opacity: .5; cursor: not-allowed; }
+.fy-form-feedback { margin: 8px 0 0 !important; color: var(--warn); font-size: 12px; }
+
+/* 原件统一在石渠归档，扶摇仅保留轻量入口。 */
+.fy-archive-link { margin: -2px 0 14px; font-size: 12px; color: var(--muted); text-align: right; }
+.fy-archive-link a { color: var(--ceo); text-decoration: none; margin-left: 8px; }
+.fy-archive-link a:hover { text-decoration: underline; }
+
+.fy-tip { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; max-width: 280px; padding: 6px 10px; border-radius: 8px; font-size: 12px; line-height: 1.5;
+  background: color-mix(in srgb, var(--card) 92%, transparent); border: 1px solid var(--line2); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); backdrop-filter: blur(6px); }
+.fy-empty { color: var(--muted); padding: 24px; text-align: center; }
+.fy-warn { color: var(--warn); font-size: 12px; margin: 4px 0 0; }
+.fy-loading { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 60px 0; color: var(--muted); }
+.fy-loading i { width: 6px; height: 18px; border-radius: 3px; background: var(--ceo); animation: fy-wave 1s ease-in-out infinite; }
+.fy-loading i:nth-child(2) { animation-delay: .12s; } .fy-loading i:nth-child(3) { animation-delay: .24s; }
+.fy-loading span { margin-left: 8px; }
+@keyframes fy-wave { 0%, 100% { transform: scaleY(.4); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
+
+@media (max-width: 1100px) { .fy-grid.g21 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .fy-grid.g11 { grid-template-columns: minmax(0, 1fr); } .fy-hide-m { display: none; } }
+@media (max-width: 640px) {
+  #view-freedom h3 { font-size: 15px; }
+  #view-freedom h3 small { display: block; margin: 3px 0 0; line-height: 1.6; }
+  .fy-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fy-kpi { padding: 10px 11px; }
+  .fy-kpi b { font-size: 21px; }
+  .fy-kpis .fy-kpi:last-child:nth-child(odd) { grid-column: span 2; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 8px 11px; }
+  .fy-kpis .fy-kpi:last-child:nth-child(odd) > b { grid-column: 2; grid-row: 1 / 3; }
+  .fy-kpis .fy-kpi:last-child:nth-child(odd) > small { grid-column: 1; }
+  .fy-seg { margin-bottom: 10px; }
+  .fy-seg.lg b { font-size: 13.5px; letter-spacing: 0; white-space: nowrap; }
+  .fy-seg.lg small { display: none; }
+  .fy-seg.sub button { font-size: 13px; padding: 7px 2px; }
+  .fy-hide-s { display: none; }
+  .fy-board-mobile { display: block; max-width: 144px; margin: 4px auto 0; color: var(--text); font-weight: 400; white-space: normal; overflow-wrap: anywhere; }
+  .fy-board-controls input { font-size: 16px; min-height: 36px; }
+  .fy-board-controls .fy-save { min-height: 36px; }
+  .fy-table { font-size: 12.5px; }
+  .fy-table th, .fy-table td { padding: 6px 5px; }
+  .fy-tools { width: 100%; }
+  .fy-tools input { width: 100%; }
+  .fy-tools select { flex: 1 1 120px; min-width: 0; max-width: 100%; }
+  .fy-cnt { margin-left: 0; }
+  .fy-desktop-table { display: none; }
+  .fy-mobile-list { display: block; }
+  .fy-pager, .fy-pager.fy-pager-top { justify-content: space-between; gap: 6px; }
+  .fy-pager button { min-height: 36px; padding: 6px 12px; }
+  .fy-calendar-foot { flex-wrap: wrap; }
+  .fy-ph { gap: 8px; }
+  .fy-chips button { padding: 5px 11px; min-height: 30px; }
+  .fy-day-head { gap: 6px 10px; }
+  .fy-day-head > span:not(.fy-score) { flex-basis: 100%; }
+  .fy-day-head button { margin-left: 0; }
+  .fy-trades .fy-day-head > span { flex-basis: auto; }
+  .fy-trades .fy-day-head { gap: 6px; font-size: 11px; }
+  .fy-trades .fy-day-head button { margin-left: auto; padding: 2px 7px; }
+  .fy-trades .fy-day-note { display: none; }
+  /* 11-04 手机端：日头/复盘里的长文本（模式内最佳机会等）改为换行，不再横向撑出面板 */
+  #view-freedom .fy-day-note, #view-freedom .fy-day-note.fy-day-best { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .fy-trades .fy-row > td { padding: 4px 5px; }
+  .fy-trades .fy-day > td { padding: 3px 5px; }
+  .fy-evaluations, .fy-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fy-detail > td > div { padding: 12px 8px; }
+  .fy-manual textarea, .fy-manual input, .fy-manual select { font-size: 16px; }
+  /* 11-04 手机端宽度：整页不超出视口，卡片/图表/表格都按 100% 收缩，避免右侧被裁 */
+  #view-freedom { max-width: 100%; overflow-x: clip; }
+  #view-freedom .panel, #view-freedom .fy-grid, #view-freedom .fy-grid > *, #view-freedom .fy-kpis { box-sizing: border-box; max-width: 100%; min-width: 0; }
+  #view-freedom svg { max-width: 100%; }
+  #view-freedom .fy-chart, #view-freedom .fy-scroll { max-width: 100%; }
+  .fy-kpi, .fy-kpi > b, .fy-kpi > small, .fy-kpis .fy-kpi:last-child:nth-child(odd) > b { min-width: 0; max-width: 100%; }
+  .fy-kpi > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+}
+body.ts-motion-paused #view-freedom *, body.ts-motion-paused #view-freedom *::before, body.ts-motion-paused #view-freedom *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+body.ts-motion-paused .fy-play .fy-line { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fy-play .fy-line { stroke-dashoffset: 0; }
+  #view-freedom *, #view-freedom *::before, #view-freedom *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* 总评列：原表总结列加粗红/蓝字；红字突出、蓝字一般显示（10-30） */
+/* 总评列：左对齐、列宽收窄三分之一、文字加粗（发起人 10-30） */
+.fy-trades th.fy-review-cell, .fy-trades td.fy-review-cell, .fy-trades .fy-day td.fy-review-cell { text-align: left !important; vertical-align: middle; }
+.fy-trades th.fy-review-cell, .fy-trades td.fy-review-cell { width: 200px; min-width: 140px; max-width: 200px; }  /* 10-30 再缩三分之一 */
+.fy-trades td.fy-review-cell { white-space: normal; font-size: 12px; line-height: 1.35; }
+.fy-review-cell .fy-review { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fy-review { color: var(--text); }
+.fy-review.red { color: var(--fy-up); font-weight: 700; }
+/* 日期行里 span 默认灰色细字，总评要按原表红/一般显示 */
+.fy-trades .fy-review-cell .fy-review { color: var(--text); font-weight: 600; white-space: normal; }
+.fy-trades .fy-review-cell .fy-review.red { color: var(--fy-up); font-weight: 700; }
+.fy-trades .fy-review-cell .fy-summary { color: #fff; font-weight: 400; }  /* 个人总结：不加粗白字（10-31） */
+/* 新模式里挂载的原年度计划交易内容（annual.js 渲染），与上下面板保持同样间距 */
+/* 11-04 发起人：手机端股票板块显示不全 —— 内嵌模块必须显式给一列 minmax(0,1fr)，
+   否则隐式列按 max-content 撑到 582px，外层 overflow-x: hidden 直接把右侧裁掉 */
+.fy-annual-trading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.fy-annual-trading > * { min-width: 0; }
+.fy-annual-trading:empty { display: none; }
+/* 交易明细表头水平居中，内容对齐不变（发起人 10-30） */
+.fy-trades thead th, .fy-trades thead th.fy-review-cell { text-align: center !important; }
+
+/* mobile-041 V2：仅手机（<=640），桌面 1440 不变 */
+@media (max-width: 640px) {
+  /* 交割股票排行：由 freedom.js 第三参数加语义 class，只用该 class 留 20px 左绘图槽 */
+  #view-freedom .fy-chart.fy-ledger-frequency {
+    box-sizing: border-box;
+    min-width: 0;
+    padding-left: 20px;
+  }
+  /* KPI 纯展示压力：数值完整换行，卡片随内容增高；不缩字号、不 ellipsis、不裁切 */
+  #view-freedom .fy-kpis .fy-kpi {
+    height: auto;
+    overflow: visible;
+  }
+  #view-freedom .fy-kpis .fy-kpi > b {
+    height: auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.3;
+  }
+}
+
+/* ── 板块零：自由（财务自由条件计算 · 地图与进度）── */
+.fy-fire { display: grid; gap: 12px; min-width: 0; }
+.fy-fire-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.fy-fire-selectors { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.fy-fire-selectors select, .fy-fire-settings input, .fy-fire-settings select {
+  font: inherit; font-size: 13px; color: var(--text); background: var(--bg2);
+  border: 1px solid var(--line2); border-radius: 8px; padding: 6px 10px; min-height: 34px; min-width: 0;
+  transition: border-color .15s ease, background-color .15s ease; }
+.fy-fire-selectors select:hover, .fy-fire-settings :is(input, select):hover { border-color: color-mix(in srgb, var(--ceo) 48%, var(--line2)); }
+.fy-fire-selectors select:focus-visible, .fy-fire-settings :is(input, select):focus-visible { outline: 2px solid var(--ceo); outline-offset: 1px; }
+.fy-fire-bar-right { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; }
+.fy-fire-switch { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 7px; min-height: 32px;
+  border: 1px solid var(--line2); border-radius: 999px; background: var(--bg2); cursor: pointer; user-select: none;
+  font-size: 12.5px; color: var(--text); transition: border-color .15s ease, background-color .15s ease; }
+.fy-fire-switch:hover { border-color: color-mix(in srgb, var(--ceo) 52%, var(--line2)); }
+.fy-fire-switch:has(input:checked) { border-color: color-mix(in srgb, var(--ceo) 58%, var(--line2)); background: color-mix(in srgb, var(--ceo) 10%, var(--bg2)); }
+.fy-fire-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.fy-switch-track { position: relative; width: 30px; height: 17px; border-radius: 999px; flex: none;
+  background: var(--line2); transition: background-color .16s ease; }
+.fy-switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--text); transition: transform .16s ease; }
+.fy-fire-switch input:checked + .fy-switch-track { background: var(--ceo); }
+.fy-fire-switch input:checked + .fy-switch-track::after { transform: translateX(13px); background: var(--bg); }
+.fy-fire-switch input:focus-visible + .fy-switch-track { outline: 2px solid var(--ceo); outline-offset: 2px; }
+.fy-switch-text small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fy-fire-live-pill { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fy-fire-btn, .fy-fire-reset {
+  font: inherit; font-size: 12.5px; color: var(--text); background: var(--bg2);
+  border: 1px solid var(--line2); border-radius: 8px; padding: 6px 12px; min-height: 32px; cursor: pointer;
+  white-space: nowrap; transition: border-color .15s ease, color .15s ease, background-color .15s ease; }
+.fy-fire-btn:hover, .fy-fire-reset:hover { border-color: color-mix(in srgb, var(--ceo) 55%, var(--line2)); color: var(--ceo); background: color-mix(in srgb, var(--ceo) 8%, var(--bg2)); }
+.fy-fire-btn:focus-visible, .fy-fire-reset:focus-visible { outline: 2px solid var(--ceo); outline-offset: 2px; }
+.fy-fire-reset { color: var(--ceo); border-color: color-mix(in srgb, var(--ceo) 42%, var(--line2)); }
+
+.fy-fire-settings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; align-items: end;
+  padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.fy-fire-settings[hidden] { display: none; }
+.fy-fire-settings label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); min-width: 0; }
+.fy-fire-settings :is(input, select) { width: 100%; box-sizing: border-box; font-variant-numeric: tabular-nums; }
+.fy-fire-settings input:disabled { opacity: .48; cursor: not-allowed; }
+.fy-fire-settings-act { display: flex; justify-content: flex-end; align-items: end; grid-column: -2 / -1; }
+
+.fy-fire-layout { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(380px, 1fr); gap: 14px; align-items: start; min-width: 0; }
+.fy-fire-left, .fy-fire-side { display: grid; gap: 14px; min-width: 0; }
+.fy-fire-map-panel, .fy-fire-quick-panel, .fy-fire-prog-panel, .fy-fire-rank-panel { margin-bottom: 0; min-width: 0; }
+.fy-fire-map-actions { display: flex; align-items: center; gap: 8px; }
+.fy-quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.fy-quick-item { display: grid; gap: 2px; text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg2); color: var(--text); font: inherit; cursor: pointer; min-width: 0;
+  transition: border-color .15s ease, background-color .15s ease; }
+.fy-quick-item:hover { border-color: color-mix(in srgb, var(--ceo) 52%, var(--line2)); background: color-mix(in srgb, var(--ceo) 7%, var(--bg2)); }
+.fy-quick-item.is-selected { border-color: var(--ceo); background: color-mix(in srgb, var(--ceo) 12%, var(--bg2)); }
+.fy-quick-item:focus-visible { outline: 2px solid var(--ceo); outline-offset: 1px; }
+.fy-quick-name { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fy-quick-meta { font-size: 12px; color: var(--ceo); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fy-quick-meta b { font-weight: 600; }
+.fy-quick-item small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 地图画布 */
+.fy-fire-map-stage { position: relative; margin-top: 8px; border-radius: 10px; background: var(--bg2);
+  border: 1px solid var(--line); overflow: hidden; }
+.fy-fire-svg { display: block; width: 100%; height: auto; user-select: none; }
+.fy-map-shape { fill: var(--shape-fill, var(--fy-map-2)); stroke: var(--fy-map-stroke); stroke-width: .95; vector-effect: non-scaling-stroke;
+  cursor: pointer; transition: fill .16s ease, stroke .16s ease, opacity .16s ease; }
+.fy-map-shape.is-unlivable { opacity: .76; }
+.fy-map-shape:hover, .fy-map-shape:focus-visible { fill: color-mix(in srgb, var(--fy-map-hover) 58%, var(--shape-fill, var(--fy-map-2)));
+  stroke: var(--fy-map-hover); stroke-width: 1.6; outline: none; }
+.fy-map-shape.is-locked { stroke: var(--fy-map-hover); stroke-width: 1.9;
+  fill: color-mix(in srgb, var(--fy-map-hover) 34%, var(--shape-fill, var(--fy-map-2))); }
+.fy-map-shape.is-anchor:not(.is-locked) { stroke: var(--fy-map-anchor); stroke-width: 1.4; }
+.fy-map-label { fill: var(--fy-map-label); font-size: 10.5px; font-weight: 500;
+  paint-order: stroke; stroke: var(--fy-map-label-shadow); stroke-width: 2.6px; stroke-linejoin: round; }
+.fy-map-label.is-locked { fill: var(--ceo); font-weight: 700; font-size: 11px; }
+.fy-map-label.is-anchor { fill: var(--fy-map-anchor); font-weight: 700; }
+.fy-map-pin { fill: var(--ceo); stroke: var(--bg); stroke-width: 1.4; cursor: pointer;
+  transition: transform .15s ease, fill .15s ease; transform-box: fill-box; transform-origin: center; }
+.fy-map-pin:hover, .fy-map-pin:focus-visible { transform: scale(1.45); fill: var(--text); outline: none; }
+.fy-map-pin.is-anchor { fill: var(--fy-map-anchor); stroke: var(--bg); stroke-width: 1.8; }
+.fy-map-pin.is-locked { fill: var(--text); stroke: var(--ceo); stroke-width: 2; }
+.fy-map-inset .fy-inset-bg { fill: color-mix(in srgb, var(--bg) 78%, var(--card)); stroke: none; }
+.fy-map-inset .fy-inset-frame { fill: none; stroke: var(--line2); stroke-width: 1; }
+.fy-map-inset .fy-inset-land { fill: var(--fy-map-2); stroke: var(--fy-map-stroke); stroke-width: .7; }
+.fy-map-inset .fy-inset-dot { fill: color-mix(in srgb, var(--ceo) 50%, var(--muted)); opacity: .52; }
+.fy-map-inset .fy-inset-jd { fill: none; stroke: color-mix(in srgb, var(--text) 62%, var(--muted)); stroke-width: 1.45; stroke-linecap: round; }
+.fy-map-inset text { fill: var(--muted); font-size: 9.5px; }
+.fy-fire-map-picked { display: none; }
+
+.fy-fire-map-tip { position: absolute; left: 0; top: 0; z-index: 15; pointer-events: none; max-width: 260px; padding: 8px 11px;
+  border-radius: 9px; background: color-mix(in srgb, var(--card) 95%, transparent); border: 1px solid var(--line2);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .38); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.fy-fire-map-tip b { color: var(--text); font-weight: 600; }
+.fy-fire-map-tip > b { display: block; font-size: 13px; margin-bottom: 2px; color: var(--ceo); }
+.fy-fire-map-tip span { display: block; color: var(--muted); }
+
+.fy-fire-map-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px;
+  margin-top: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fy-fire-scale { display: inline-flex; align-items: center; gap: 5px; }
+.fy-fire-scale i { display: inline-block; width: 18px; height: 9px; border-radius: 2px; }
+.fy-fire-map-hint { font-size: 11.5px; }
+
+/* 右上：进度与财务自由条件 */
+.fy-fire-prog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.fy-fire-place-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+#view-freedom .fy-fire-place { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--text); }
+.fy-fire-tag { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 500;
+  color: var(--muted); background: var(--bg2); border: 1px solid var(--line); }
+.fy-fire-tag.is-anchor { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 42%, var(--line)); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+.fy-fire-tag.is-preview { color: var(--ceo); border-color: color-mix(in srgb, var(--ceo) 45%, var(--line)); background: color-mix(in srgb, var(--ceo) 10%, transparent); }
+.fy-fire-tag.is-warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 38%, var(--line)); }
+.fy-fire-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fy-fire-sub b { color: var(--text); font-weight: 600; }
+
+.fy-fire-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+.fy-fire-metric { background: var(--bg2); padding: 11px 12px; min-width: 0; }
+.fy-fire-metric.is-primary { background: color-mix(in srgb, var(--ceo) 6%, var(--bg2)); }
+.fy-fire-metric span { display: block; font-size: 11.5px; color: var(--muted); }
+.fy-fire-metric b { display: block; font-size: 20px; font-weight: 700; line-height: 1.25; margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums; color: var(--text); overflow-wrap: anywhere; }
+.fy-fire-metric b.fy-fire-eta { color: var(--ceo); }
+.fy-fire-metric small { display: block; font-size: 11.5px; line-height: 1.45; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.fy-fire-bar-wrap { margin-bottom: 12px; }
+.fy-fire-bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px;
+  color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.fy-fire-bar-meta b { color: var(--text); font-weight: 600; }
+.fy-fire-track { position: relative; height: 10px; border-radius: 999px; background: var(--bg2);
+  border: 1px solid var(--line); overflow: hidden; }
+.fy-fire-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+.fy-fire-fill.is-debt { background: color-mix(in srgb, var(--fy-down) 65%, transparent); }
+.fy-fire-fill.is-pos { background: var(--ceo); }
+.fy-fire-zero { position: absolute; top: -1px; bottom: -1px; width: 2px; background: var(--text); opacity: .85; }
+.fy-fire-bar-ticks { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 5px;
+  font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fy-fire-zero-lbl { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; color: color-mix(in srgb, var(--text) 78%, var(--muted)); }
+.fy-fire-phase { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: color-mix(in srgb, var(--text) 86%, var(--muted));
+  font-variant-numeric: tabular-nums; }
+
+.fy-fire-basis { border-top: 1px solid var(--line); padding-top: 9px; font-size: 12px; color: var(--muted); }
+.fy-fire-basis summary { cursor: pointer; color: var(--muted); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fy-fire-basis summary::-webkit-details-marker { display: none; }
+.fy-fire-basis summary::after { content: "展开 ▾"; font-size: 11.5px; color: var(--ceo); flex: none; }
+.fy-fire-basis[open] summary::after { content: "收起 ▴"; }
+.fy-fire-basis summary:focus-visible { outline: 2px solid var(--ceo); outline-offset: 2px; border-radius: 4px; }
+.fy-fire-basis ul { margin: 8px 0 0; padding-left: 16px; display: grid; gap: 5px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.fy-fire-basis li b { color: var(--text); font-weight: 600; }
+
+/* 右下：全国宜居城市耗时 Top 5 条形图（上下共享同一零起点标尺，纵向直比长短） */
+.fy-fire-rank-note { margin: 0 0 12px; font-size: 11.5px; line-height: 1.55; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fy-rank-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.fy-rank-group { min-width: 0; }
+.fy-rank-group + .fy-rank-group { border-top: 1px solid var(--line); padding-top: 12px; }
+.fy-rank-group h4 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: baseline; gap: 6px; }
+.fy-rank-group h4 small { font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.fy-rank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fy-rank-row { width: 100%; display: grid; grid-template-columns: 18px 98px minmax(60px, 1fr) 82px;
+  align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg2); color: var(--text); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease; }
+.fy-rank-row:hover { border-color: color-mix(in srgb, var(--ceo) 52%, var(--line2)); background: color-mix(in srgb, var(--ceo) 7%, var(--bg2)); }
+.fy-rank-row.is-selected { border-color: var(--ceo); background: color-mix(in srgb, var(--ceo) 12%, var(--bg2)); }
+.fy-rank-row:focus-visible { outline: 2px solid var(--ceo); outline-offset: 1px; }
+.fy-rank-no { font-size: 11.5px; font-weight: 600; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.fy-rank-city { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.fy-rank-city small { margin-left: 4px; font-size: 11px; color: var(--muted); }
+.fy-rank-bar-track { height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
+.fy-rank-bar { display: block; height: 100%; border-radius: 0 2px 2px 0; }
+.fy-rank-bar.is-fast { background: var(--ceo); }
+.fy-rank-bar.is-slow { background: var(--fy-fund); }
+.fy-rank-val { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.fy-rank-val b { display: block; font-size: 12.5px; font-weight: 600; color: var(--text); }
+.fy-rank-val small { display: block; font-size: 10.5px; color: var(--muted); }
+
+@media (max-width: 1160px) {
+  .fy-fire-layout { grid-template-columns: minmax(0, 1fr); }
+  .fy-fire-left, .fy-fire-side { display: contents; }
+  .fy-fire-prog-panel { order: 1; }
+  .fy-fire-map-panel { order: 2; }
+  .fy-fire-rank-panel { order: 3; }
+  .fy-fire-quick-panel { order: 4; }
+  .fy-fire-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .fy-fire-bar { padding: 10px; gap: 8px; }
+  .fy-fire-selectors { width: 100%; }
+  .fy-fire-selectors select { flex: 1 1 120px; font-size: 15px; min-height: 38px; }
+  .fy-fire-bar-right { width: 100%; justify-content: space-between; gap: 8px 10px; }
+  .fy-fire-switch { width: 100%; min-height: 38px; padding: 6px 12px; }
+  .fy-fire-btn, .fy-fire-reset { min-height: 36px; }
+  .fy-fire-rank-panel .fy-chips button { min-height: 36px; padding: 6px 12px; }
+  .fy-fire-settings { grid-template-columns: minmax(0, 1fr); }
+  .fy-fire-settings :is(input, select) { font-size: 16px; min-height: 38px; }
+  .fy-fire-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fy-fire-metric.is-primary { grid-column: 1 / -1; }
+  .fy-fire-metric b { font-size: 19px; }
+  .fy-fire-map-picked { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px;
+    margin-top: 8px; padding: 7px 10px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fy-fire-map-picked b { color: var(--text); font-weight: 600; }
+  .fy-fire-svg .fy-map-label { font-size: 13px; stroke-width: 3px; }
+  .fy-fire-svg.is-drill .fy-map-label { font-size: 16px; stroke-width: 3.4px; }
+  .fy-rank-cols { grid-template-columns: minmax(0, 1fr); }
+  .fy-rank-row { min-height: 40px; padding: 7px 6px; grid-template-columns: 16px 82px minmax(36px, 1fr) 74px; gap: 6px; }
+  .fy-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fy-fire-zero-lbl { display: none; }
+  .fy-fire-prog-head { flex-direction: column; }
+}
+@media (max-width: 360px) {
+  .fy-seg.lg b { font-size: 12.5px; }
+  .fy-fire-metrics { grid-template-columns: minmax(0, 1fr); }
+  .fy-quick-item { padding: 7px 8px; }
+  .fy-quick-item small { white-space: normal; line-height: 1.35; }
+}

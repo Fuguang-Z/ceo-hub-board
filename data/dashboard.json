@@ -1,0 +1,2950 @@
+{
+  "generatedAt": "2026-12-12T15:16:02",
+  "public": true,
+  "company": "天枢",
+  "founder": {
+    "name": "发起人",
+    "pending": 0
+  },
+  "ceo": {
+    "name": "CEO",
+    "schedule": "08:35/18:05/22:45",
+    "role": "",
+    "reportsIn": 7,
+    "agentsTotal": 7,
+    "autoFixed": 0,
+    "ticketsOpen": 0,
+    "brief": "",
+    "date": "2026-12-12"
+  },
+  "agents": [
+    {
+      "id": "invest",
+      "name": "invest",
+      "domain": "",
+      "owner": null,
+      "schedule": "17:30",
+      "status": "ok",
+      "stale": false,
+      "headline": "",
+      "summary": "",
+      "paused": false,
+      "pausedNote": "",
+      "reportAt": "2026-12-12T15:15:51",
+      "asOf": "2026-12-11T15:14:03+08:00",
+      "source": "设备1",
+      "list": null,
+      "kpis": [
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        }
+      ],
+      "items": [
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        }
+      ],
+      "issues": [],
+      "peers": [
+        {
+          "label": "设备1",
+          "asOf": "2026-12-11T15:14:03+08:00",
+          "headline": ""
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "knowledge",
+      "domain": "",
+      "owner": null,
+      "schedule": "22:30",
+      "status": "ok",
+      "stale": false,
+      "headline": "",
+      "summary": "",
+      "paused": false,
+      "pausedNote": "",
+      "reportAt": "2026-12-12T12:39:48",
+      "asOf": "2026-12-11T11:03:27",
+      "source": "设备2",
+      "list": null,
+      "kpis": [
+        {
+          "label": "指标",
+          "value": 191
+        },
+        {
+          "label": "指标",
+          "value": 0
+        },
+        {
+          "label": "指标",
+          "value": null
+        }
+      ],
+      "items": [
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        }
+      ],
+      "issues": [],
+      "peers": [
+        {
+          "label": "设备2",
+          "asOf": "2026-12-11T11:03:27",
+          "headline": ""
+        },
+        {
+          "label": "设备3",
+          "asOf": "2026-12-11T11:03:27",
+          "headline": ""
+        }
+      ]
+    },
+    {
+      "id": "intel",
+      "name": "intel",
+      "domain": "",
+      "owner": null,
+      "schedule": "07:00/17:40/22:20",
+      "status": "ok",
+      "stale": false,
+      "headline": "",
+      "summary": "",
+      "paused": false,
+      "pausedNote": "",
+      "reportAt": "2026-12-12T15:15:52",
+      "asOf": "2026-11-08T10:43:18",
+      "source": "设备1",
+      "list": null,
+      "kpis": [
+        {
+          "label": "指标",
+          "value": 0
+        },
+        {
+          "label": "指标",
+          "value": 13
+        },
+        {
+          "label": "指标",
+          "value": 0
+        },
+        {
+          "label": "指标",
+          "value": 0
+        }
+      ],
+      "items": [],
+      "issues": [],
+      "peers": [
+        {
+          "label": "设备1",
+          "asOf": "2026-11-08T10:43:18",
+          "headline": ""
+        },
+        {
+          "label": "设备2",
+          "asOf": "2026-11-08T10:43:18",
+          "headline": ""
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "content",
+      "domain": "",
+      "owner": null,
+      "schedule": "08:05",
+      "status": "ok",
+      "stale": false,
+      "headline": "",
+      "summary": "",
+      "paused": false,
+      "pausedNote": "",
+      "reportAt": "2026-12-12T15:15:52",
+      "asOf": null,
+      "source": "设备1",
+      "list": null,
+      "kpis": [],
+      "items": [],
+      "issues": [
+        {
+          "level": "P2",
+          "title": ""
+        }
+      ],
+      "peers": [
+        {
+          "label": "设备1",
+          "asOf": null,
+          "headline": ""
+        }
+      ]
+    },
+    {
+      "id": "assistant",
+      "name": "assistant",
+      "domain": "",
+      "owner": null,
+      "schedule": "07:30",
+      "status": "ok",
+      "stale": false,
+      "headline": "",
+      "summary": "",
+      "paused": false,
+      "pausedNote": "",
+      "reportAt": "2026-12-12T15:15:52",
+      "asOf": "2026-12-12T15:15:50",
+      "source": "设备1",
+      "list": null,
+      "kpis": [
+        {
+          "label": "指标",
+          "value": 1
+        },
+        {
+          "label": "指标",
+          "value": 0
+        },
+        {
+          "label": "指标",
+          "value": 0
+        }
+      ],
+      "items": [],
+      "issues": [],
+      "peers": [
+        {
+          "label": "设备1",
+          "asOf": "2026-12-12T15:15:50",
+          "headline": ""
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "name": "product",
+      "domain": "",
+      "owner": null,
+      "schedule": "07:00",
+      "status": "warn",
+      "stale": false,
+      "headline": "",
+      "summary": "",
+      "paused": true,
+      "pausedNote": "",
+      "reportAt": "2026-12-12T12:39:48",
+      "asOf": "2026-08-04T13:55:58",
+      "source": "设备2",
+      "list": null,
+      "kpis": [
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": 3
+        },
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": 0
+        }
+      ],
+      "items": [
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        }
+      ],
+      "issues": [
+        {
+          "level": "P0",
+          "title": ""
+        },
+        {
+          "level": "P2",
+          "title": ""
+        },
+        {
+          "level": "P2",
+          "title": ""
+        }
+      ],
+      "peers": [
+        {
+          "label": "设备2",
+          "asOf": "2026-08-04T13:55:58",
+          "headline": ""
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "name": "game",
+      "domain": "",
+      "owner": null,
+      "schedule": "07:15",
+      "status": "warn",
+      "stale": false,
+      "headline": "",
+      "summary": "",
+      "paused": true,
+      "pausedNote": "",
+      "reportAt": "2026-12-12T12:39:48",
+      "asOf": "2026-09-25T14:52:12",
+      "source": "设备2",
+      "list": null,
+      "kpis": [
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        },
+        {
+          "label": "指标",
+          "value": null
+        }
+      ],
+      "items": [
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        },
+        {
+          "label": "条目",
+          "value": null,
+          "note": ""
+        }
+      ],
+      "issues": [
+        {
+          "level": "P1",
+          "title": ""
+        },
+        {
+          "level": "P2",
+          "title": ""
+        }
+      ],
+      "peers": [
+        {
+          "label": "设备2",
+          "asOf": "2026-09-25T14:52:12",
+          "headline": ""
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1108-03",
+      "proposal": "S1108-01",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-04",
+      "proposal": "S1108-02",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-05",
+      "proposal": "S1108-03",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-06",
+      "proposal": "S1108-04",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-07",
+      "proposal": "S1108-05",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-08",
+      "proposal": "S1108-06",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-09",
+      "proposal": "S1108-07",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-10",
+      "proposal": "S1108-08",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-11",
+      "proposal": "S1108-09",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-12",
+      "proposal": "S1108-10",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-13",
+      "proposal": "S1108-11",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-14",
+      "proposal": "S1108-12",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-15",
+      "proposal": "S1108-13",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-16",
+      "proposal": "S1108-14",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-17",
+      "proposal": "S1108-15",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-18",
+      "proposal": "S1108-16",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-19",
+      "proposal": "S1108-17",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    },
+    {
+      "id": "D1108-20",
+      "proposal": "S1108-18",
+      "status": "decided",
+      "created": "2026-11-08T18:37:57",
+      "title": ""
+    }
+  ],
+  "proposals": [
+    {
+      "id": "S1108-01",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-02",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-03",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-04",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-05",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-06",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-07",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-08",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-09",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-10",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-11",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-12",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-13",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-14",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-15",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-16",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-17",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    },
+    {
+      "id": "S1108-18",
+      "title": "",
+      "status": "reviewing",
+      "created": "2026-11-08",
+      "agentId": "intel",
+      "metric": null,
+      "effect": null
+    }
+  ],
+  "tickets": [],
+  "log": [
+    {
+      "t": "2026-12-12T15:16:02",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T15:15:59",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T15:15:52",
+      "actor": "assistant",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T15:15:52",
+      "actor": "content",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T15:15:52",
+      "actor": "intel",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T15:15:52",
+      "actor": "invest",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T12:39:51",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T12:39:50",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T12:39:50",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T12:39:49",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T12:39:49",
+      "actor": "intel",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T12:39:48",
+      "actor": "knowledge",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T12:39:48",
+      "actor": "game",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T12:39:48",
+      "actor": "product",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T11:07:28",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T11:07:27",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T11:07:26",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T11:07:19",
+      "actor": "assistant",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T11:07:19",
+      "actor": "content",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T11:07:19",
+      "actor": "intel",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-12T11:07:19",
+      "actor": "invest",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T23:38:43",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T23:38:42",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T23:38:40",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T23:38:31",
+      "actor": "assistant",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T23:38:31",
+      "actor": "content",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T23:38:31",
+      "actor": "intel",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T23:38:31",
+      "actor": "invest",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T19:32:33",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T19:32:33",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T19:30:36",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T17:40:49",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T17:40:42",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T17:40:40",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T17:40:23",
+      "actor": "knowledge",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T15:19:46",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T15:19:45",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T15:19:44",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T15:19:37",
+      "actor": "assistant",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T15:19:37",
+      "actor": "content",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T15:19:37",
+      "actor": "intel",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T15:19:37",
+      "actor": "invest",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T11:09:07",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T11:09:06",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T11:09:05",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T11:08:57",
+      "actor": "assistant",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T11:08:57",
+      "actor": "content",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T11:08:57",
+      "actor": "intel",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T11:08:57",
+      "actor": "invest",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T08:45:14",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T08:44:56",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T08:44:53",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-11T08:44:38",
+      "actor": "knowledge",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T22:47:31",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T22:47:30",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T22:47:29",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T22:47:21",
+      "actor": "assistant",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T22:47:21",
+      "actor": "content",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T22:47:21",
+      "actor": "intel",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T22:47:21",
+      "actor": "invest",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T17:40:43",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T17:40:39",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T17:40:38",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T17:40:35",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T17:40:15",
+      "actor": "knowledge",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T17:08:01",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T17:02:44",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T17:02:44",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T16:31:55",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T16:15:52",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T16:15:52",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T15:55:25",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T15:42:59",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T15:42:59",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T14:11:13",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T13:16:47",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T13:16:46",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T13:16:46",
+      "actor": "",
+      "event": "",
+      "level": "warn"
+    },
+    {
+      "t": "2026-12-10T13:16:45",
+      "actor": "",
+      "event": "",
+      "level": "info"
+    },
+    {
+      "t": "2026-12-10T13:16:45",
+      "actor": "",
+      "event": "",
+      "level": "warn"
+    }
+  ],
+  "outputs": {
+    "syncDir": "",
+    "nasTask": false,
+    "projects": [
+      {
+        "id": "hub",
+        "name": "hub",
+        "sensitive": false,
+        "paused": false,
+        "items": [
+          {
+            "mtime": 1796818070,
+            "size": 63621
+          },
+          {
+            "mtime": 1797045932,
+            "size": 102373
+          }
+        ],
+        "links": []
+      },
+      {
+        "id": "invest",
+        "name": "invest",
+        "sensitive": false,
+        "paused": false,
+        "items": [
+          {
+            "mtime": 1794579478,
+            "size": 4536
+          },
+          {
+            "mtime": 1794579478,
+            "size": 12496
+          },
+          {
+            "mtime": 1794579478,
+            "size": 17743
+          },
+          {
+            "mtime": 1796778643,
+            "size": 1548
+          },
+          {
+            "mtime": 1796825550,
+            "size": 2610
+          },
+          {
+            "mtime": 1796825550,
+            "size": 1530
+          },
+          {
+            "mtime": 1794579480,
+            "size": 2191
+          },
+          {
+            "mtime": 1794579480,
+            "size": 19500
+          },
+          {
+            "mtime": 1796825550,
+            "size": 6640
+          },
+          {
+            "mtime": 1794579480,
+            "size": 14469
+          },
+          {
+            "mtime": 1794579480,
+            "size": 14521
+          },
+          {
+            "mtime": 1794579480,
+            "size": 11088
+          },
+          {
+            "mtime": 1794579480,
+            "size": 9494
+          }
+        ],
+        "links": []
+      },
+      {
+        "id": "tuipai",
+        "name": "tuipai",
+        "sensitive": false,
+        "paused": true,
+        "items": [
+          {
+            "mtime": 1784466733,
+            "size": 11445396
+          },
+          {
+            "mtime": 1784466714,
+            "size": 30174311
+          },
+          {
+            "mtime": 1784466735,
+            "size": 11213785
+          },
+          {
+            "mtime": 1784466918,
+            "size": 3398
+          },
+          {
+            "mtime": 1785294613,
+            "size": 6392
+          },
+          {
+            "mtime": 1785822958,
+            "size": 48377
+          }
+        ],
+        "links": []
+      },
+      {
+        "id": "gamedev",
+        "name": "gamedev",
+        "sensitive": false,
+        "paused": true,
+        "items": [
+          {
+            "mtime": 1790318889,
+            "size": 7984
+          },
+          {
+            "mtime": 1790318032,
+            "size": 1524
+          },
+          {
+            "mtime": 1790319132,
+            "size": 3353
+          },
+          {
+            "mtime": 1790318721,
+            "size": 236513
+          }
+        ],
+        "links": []
+      }
+    ],
+    "audit": []
+  },
+  "changes": {
+    "projects": [
+      {
+        "id": "ashare",
+        "name": "ashare",
+        "sync": "git",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "d644fc2bbc",
+            "files": 9883,
+            "scannedAt": "2026-12-10T08:50:47",
+            "lastAt": "2026-12-10T08:50:47"
+          },
+          {
+            "label": "设备2",
+            "fingerprint": "eb6374dcf8",
+            "files": 8310,
+            "scannedAt": "2026-12-09T22:20:16",
+            "lastAt": "2026-12-09T22:20:16"
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "guanshi",
+        "name": "guanshi",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "f6ae95dfde",
+            "files": 47419,
+            "scannedAt": "2026-10-28T09:04:10",
+            "lastAt": null
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "ashare-live",
+        "name": "ashare-live",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "6ec4346594",
+            "files": 39,
+            "scannedAt": "2026-10-28T09:04:10",
+            "lastAt": null
+          },
+          {
+            "label": "设备2",
+            "fingerprint": "185404dc0f",
+            "files": 1,
+            "scannedAt": "2026-11-03T22:20:25",
+            "lastAt": null
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "collab",
+        "name": "collab",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "644c329874",
+            "files": 1601,
+            "scannedAt": "2026-12-11T17:40:42",
+            "lastAt": "2026-12-11T17:40:42"
+          },
+          {
+            "label": "设备2",
+            "fingerprint": "644c329874",
+            "files": 1601,
+            "scannedAt": "2026-12-12T12:39:50",
+            "lastAt": "2026-12-12T12:39:50"
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "outputs",
+        "name": "outputs",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "8da9c4a1b7",
+            "files": 8611,
+            "scannedAt": "2026-12-11T19:32:33",
+            "lastAt": "2026-12-11T19:32:33"
+          },
+          {
+            "label": "设备2",
+            "fingerprint": "76d6f5102e",
+            "files": 72,
+            "scannedAt": "2026-11-11T17:40:37",
+            "lastAt": null
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "engineering",
+        "name": "engineering",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "7786d9610e",
+            "files": 1137,
+            "scannedAt": "2026-10-28T09:04:11",
+            "lastAt": null
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "shared-docs",
+        "name": "shared-docs",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "0b88fd5d32",
+            "files": 2748,
+            "scannedAt": "2026-12-10T17:40:39",
+            "lastAt": "2026-12-10T17:40:39"
+          },
+          {
+            "label": "设备2",
+            "fingerprint": "0b88fd5d32",
+            "files": 2748,
+            "scannedAt": "2026-12-12T12:39:50",
+            "lastAt": "2026-12-12T12:39:50"
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "shared-redline",
+        "name": "shared-redline",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "e04e68e517",
+            "files": 8,
+            "scannedAt": "2026-10-28T09:04:11",
+            "lastAt": null
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "game",
+        "name": "game",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "c77ac00a3f",
+            "files": 488,
+            "scannedAt": "2026-10-28T09:04:10",
+            "lastAt": null
+          },
+          {
+            "label": "设备2",
+            "fingerprint": "c77ac00a3f",
+            "files": 488,
+            "scannedAt": "2026-10-28T22:20:22",
+            "lastAt": null
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "game-releases",
+        "name": "game-releases",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "f50b0ab55c",
+            "files": 25,
+            "scannedAt": "2026-10-28T11:00:40",
+            "lastAt": null
+          },
+          {
+            "label": "设备2",
+            "fingerprint": "f50b0ab55c",
+            "files": 25,
+            "scannedAt": "2026-10-28T22:20:22",
+            "lastAt": null
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "game-delivery",
+        "name": "game-delivery",
+        "sync": "nas",
+        "scoped": false,
+        "machines": [
+          {
+            "label": "设备3",
+            "fingerprint": "8c274c65d6",
+            "files": 34,
+            "scannedAt": "2026-10-28T10:59:12",
+            "lastAt": null
+          },
+          {
+            "label": "设备2",
+            "fingerprint": "8c274c65d6",
+            "files": 34,
+            "scannedAt": "2026-10-28T22:20:22",
+            "lastAt": null
+          }
+        ],
+        "gaps": []
+      }
+    ],
+    "open": [],
+    "tasks": [
+      {
+        "project": "outputs",
+        "t": "2026-12-11T19:32:33",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 32,
+          "modified": 2,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "outputs",
+        "t": "2026-12-11T19:30:36",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T17:08:01",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T17:02:44",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 3,
+          "modified": 5,
+          "deleted": 1
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T16:31:55",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T16:15:52",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 8,
+          "modified": 14,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T15:55:25",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T15:42:59",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 15,
+          "modified": 16,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T14:11:13",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T11:35:21",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 0,
+          "modified": 11,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T09:58:46",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-09T16:28:13",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 10,
+          "modified": 411,
+          "deleted": 80
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-09T14:31:37",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "ashare",
+        "t": "2026-12-09T00:22:51",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 27,
+          "modified": 18,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "ashare",
+        "t": "2026-12-09T00:14:48",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "ashare",
+        "t": "2026-12-08T22:37:04",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 0,
+          "modified": 0,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "ashare",
+        "t": "2026-12-08T22:35:17",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T18:49:38",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 5,
+          "modified": 6,
+          "deleted": 2
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T18:46:36",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T18:08:31",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 78,
+          "modified": 8,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T16:55:39",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T16:09:08",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 84,
+          "modified": 21,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T14:53:30",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-04T19:00:21",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 1,
+          "modified": 0,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-04T18:58:29",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-04T18:55:56",
+        "event": "end",
+        "forced": false,
+        "n": {
+          "added": 58,
+          "modified": 0,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-04T18:52:37",
+        "event": "begin",
+        "forced": false,
+        "n": null
+      }
+    ],
+    "batches": [
+      {
+        "project": "shared-docs",
+        "t": "2026-12-12T12:39:50",
+        "baseline": false,
+        "fingerprint": "0b88fd5d32",
+        "n": {
+          "added": 0,
+          "modified": 3,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-12T12:39:50",
+        "baseline": false,
+        "fingerprint": "644c329874",
+        "n": {
+          "added": 32,
+          "modified": 30,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "outputs",
+        "t": "2026-12-11T19:32:33",
+        "baseline": false,
+        "fingerprint": "8da9c4a1b7",
+        "n": {
+          "added": 32,
+          "modified": 2,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-11T17:40:42",
+        "baseline": false,
+        "fingerprint": "644c329874",
+        "n": {
+          "added": 1,
+          "modified": 14,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-11T08:44:56",
+        "baseline": false,
+        "fingerprint": "2de7cb9c06",
+        "n": {
+          "added": 0,
+          "modified": 11,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "shared-docs",
+        "t": "2026-12-10T17:40:39",
+        "baseline": false,
+        "fingerprint": "0b88fd5d32",
+        "n": {
+          "added": 0,
+          "modified": 3,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T17:40:38",
+        "baseline": false,
+        "fingerprint": "8e4f92b577",
+        "n": {
+          "added": 6,
+          "modified": 12,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T17:02:44",
+        "baseline": false,
+        "fingerprint": "b0d0d9a788",
+        "n": {
+          "added": 3,
+          "modified": 5,
+          "deleted": 1
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T16:15:52",
+        "baseline": false,
+        "fingerprint": "7bf23d45db",
+        "n": {
+          "added": 8,
+          "modified": 14,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T15:42:59",
+        "baseline": false,
+        "fingerprint": "7f042d07e8",
+        "n": {
+          "added": 15,
+          "modified": 16,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T11:35:21",
+        "baseline": false,
+        "fingerprint": "ce55678d8e",
+        "n": {
+          "added": 0,
+          "modified": 11,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-10T08:50:48",
+        "baseline": false,
+        "fingerprint": "84ad885dda",
+        "n": {
+          "added": 0,
+          "modified": 2,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "ashare",
+        "t": "2026-12-10T08:50:47",
+        "baseline": false,
+        "fingerprint": "d644fc2bbc",
+        "n": {
+          "added": 37,
+          "modified": 92,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "ashare",
+        "t": "2026-12-09T22:20:16",
+        "baseline": false,
+        "fingerprint": "eb6374dcf8",
+        "n": {
+          "added": 1,
+          "modified": 62,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-09T20:08:00",
+        "baseline": false,
+        "fingerprint": "84ad885dda",
+        "n": {
+          "added": 10,
+          "modified": 412,
+          "deleted": 80
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-09T16:28:13",
+        "baseline": false,
+        "fingerprint": "69aca80a11",
+        "n": {
+          "added": 10,
+          "modified": 411,
+          "deleted": 80
+        }
+      },
+      {
+        "project": "ashare",
+        "t": "2026-12-09T00:22:51",
+        "baseline": false,
+        "fingerprint": "4fa854d350",
+        "n": {
+          "added": 27,
+          "modified": 18,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "ashare",
+        "t": "2026-12-08T22:35:17",
+        "baseline": false,
+        "fingerprint": "f67b67cff9",
+        "n": {
+          "added": 21,
+          "modified": 75,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T19:58:42",
+        "baseline": false,
+        "fingerprint": "d2ba7a2371",
+        "n": {
+          "added": 167,
+          "modified": 22,
+          "deleted": 2
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T18:49:38",
+        "baseline": false,
+        "fingerprint": "d2ba7a2371",
+        "n": {
+          "added": 5,
+          "modified": 6,
+          "deleted": 2
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T18:08:31",
+        "baseline": false,
+        "fingerprint": "bf9e80198b",
+        "n": {
+          "added": 78,
+          "modified": 8,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T17:40:41",
+        "baseline": false,
+        "fingerprint": "8e1abdb3c7",
+        "n": {
+          "added": 0,
+          "modified": 6,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T16:09:08",
+        "baseline": false,
+        "fingerprint": "9d0f6d1323",
+        "n": {
+          "added": 84,
+          "modified": 21,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T14:53:30",
+        "baseline": false,
+        "fingerprint": "667891a5f5",
+        "n": {
+          "added": 772,
+          "modified": 8,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-07T09:01:36",
+        "baseline": false,
+        "fingerprint": "9127aee2a8",
+        "n": {
+          "added": 91,
+          "modified": 0,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-06T17:40:17",
+        "baseline": false,
+        "fingerprint": "667891a5f5",
+        "n": {
+          "added": 4,
+          "modified": 6,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-06T07:00:16",
+        "baseline": false,
+        "fingerprint": "9f86927c24",
+        "n": {
+          "added": 859,
+          "modified": 0,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-05T17:40:17",
+        "baseline": false,
+        "fingerprint": "d757301a1c",
+        "n": {
+          "added": 0,
+          "modified": 8,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-05T11:39:06",
+        "baseline": false,
+        "fingerprint": "b2112e48f7",
+        "n": {
+          "added": 59,
+          "modified": 0,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-04T19:00:21",
+        "baseline": false,
+        "fingerprint": "b2112e48f7",
+        "n": {
+          "added": 1,
+          "modified": 0,
+          "deleted": 0
+        }
+      },
+      {
+        "project": "collab",
+        "t": "2026-12-04T18:55:56",
+        "baseline": false,
+        "fingerprint": "22fac01249",
+        "n": {
+          "added": 58,
+          "modified": 0,
+          "deleted": 0
+        }
+      }
+    ]
+  },
+  "commits": [
+    {
+      "hash": "fdd6f688",
+      "t": "2026-12-12T13:16:34"
+    },
+    {
+      "hash": "f2dccfa9",
+      "t": "2026-12-12T13:06:26"
+    },
+    {
+      "hash": "cf515ef9",
+      "t": "2026-12-12T13:05:55"
+    },
+    {
+      "hash": "9758a95f",
+      "t": "2026-12-12T13:03:54"
+    },
+    {
+      "hash": "f6921968",
+      "t": "2026-12-12T12:39:57"
+    },
+    {
+      "hash": "03ec1d9f",
+      "t": "2026-12-12T11:54:16"
+    },
+    {
+      "hash": "5b30f10e",
+      "t": "2026-12-12T11:33:04"
+    },
+    {
+      "hash": "6dbfa194",
+      "t": "2026-12-12T11:29:22"
+    },
+    {
+      "hash": "0c5816f7",
+      "t": "2026-12-12T11:07:28"
+    },
+    {
+      "hash": "d379f821",
+      "t": "2026-12-11T23:38:43"
+    },
+    {
+      "hash": "337e1a69",
+      "t": "2026-12-11T20:04:46"
+    },
+    {
+      "hash": "279d3ef4",
+      "t": "2026-12-11T20:01:05"
+    },
+    {
+      "hash": "b5d3667f",
+      "t": "2026-12-11T19:39:43"
+    },
+    {
+      "hash": "8863d84b",
+      "t": "2026-12-11T19:32:40"
+    },
+    {
+      "hash": "02d65957",
+      "t": "2026-12-11T19:30:43"
+    },
+    {
+      "hash": "8f140de0",
+      "t": "2026-12-11T17:40:56"
+    },
+    {
+      "hash": "032789a5",
+      "t": "2026-12-11T15:19:46"
+    },
+    {
+      "hash": "8dd4c016",
+      "t": "2026-12-11T11:38:06"
+    },
+    {
+      "hash": "ea9c7001",
+      "t": "2026-12-11T11:09:07"
+    },
+    {
+      "hash": "c2f95117",
+      "t": "2026-12-11T08:45:20"
+    }
+  ],
+  "todos": [],
+  "audit": {
+    "pending": 8,
+    "verified": 11,
+    "returned": 0,
+    "closed": 0,
+    "cards": 19,
+    "topicMode": true,
+    "historyCount": 44,
+    "archivedCount": 14,
+    "entries": [
+      {
+        "no": "chrome-gemini-dispatch-extension",
+        "date": "2026-12-12",
+        "category": "电脑设置",
+        "status": "事项卡与审核证据不一致",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "invalid",
+          "label": "事项卡与审核证据不一致",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": false,
+          "card": {
+            "state": "invalid",
+            "closeMode": ""
+          }
+        }
+      },
+      {
+        "no": "gemini-web-collaboration",
+        "date": "2026-11-19",
+        "category": "Agent 设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "openai-api-windows",
+        "date": "2026-12-12",
+        "category": "电脑设置",
+        "status": "待交叉审核",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "pending_review",
+          "label": "待交叉审核",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": false,
+          "card": {
+            "state": "none",
+            "closeMode": ""
+          }
+        }
+      },
+      {
+        "no": "laptop-codex-api-cli",
+        "date": "2026-11-20",
+        "category": "Agent 设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 1,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "windows-network",
+        "date": "2026-12-08",
+        "category": "电脑设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "v2rayn-client",
+        "date": "",
+        "category": "电脑设置",
+        "status": "历史汇总入卡",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "migrated",
+          "label": "历史汇总入卡",
+          "repairRounds": null,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "migrated"
+          }
+        }
+      },
+      {
+        "no": "onedrive-startup",
+        "date": "",
+        "category": "电脑设置",
+        "status": "历史汇总入卡",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "migrated",
+          "label": "历史汇总入卡",
+          "repairRounds": null,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "migrated"
+          }
+        }
+      },
+      {
+        "no": "desktop-runtime-paths",
+        "date": "2026-11-20",
+        "category": "电脑设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "desktop-freeze",
+        "date": "2026-11-18",
+        "category": "电脑设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "dsh-host",
+        "date": "2026-11-19",
+        "category": "Agent 设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "skill-distribution",
+        "date": "2026-12-12",
+        "category": "Agent 设置",
+        "status": "待交叉审核",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "pending_review",
+          "label": "待交叉审核",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": false,
+          "card": {
+            "state": "none",
+            "closeMode": ""
+          }
+        }
+      },
+      {
+        "no": "antigravity-workspace",
+        "date": "2026-12-12",
+        "category": "Agent 设置",
+        "status": "待交叉审核",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "pending_review",
+          "label": "待交叉审核",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": false,
+          "card": {
+            "state": "none",
+            "closeMode": ""
+          }
+        }
+      },
+      {
+        "no": "vps-access",
+        "date": "",
+        "category": "Agent 设置",
+        "status": "历史汇总入卡",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "migrated",
+          "label": "历史汇总入卡",
+          "repairRounds": null,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "migrated"
+          }
+        }
+      },
+      {
+        "no": "github-connectivity",
+        "date": "",
+        "category": "Git 设置",
+        "status": "历史汇总入卡",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "migrated",
+          "label": "历史汇总入卡",
+          "repairRounds": null,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "migrated"
+          }
+        }
+      },
+      {
+        "no": "ashare-checkout",
+        "date": "",
+        "category": "Git 设置",
+        "status": "历史汇总入卡",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "migrated",
+          "label": "历史汇总入卡",
+          "repairRounds": null,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "migrated"
+          }
+        }
+      },
+      {
+        "no": "data-authority",
+        "date": "",
+        "category": "天枢设置",
+        "status": "历史汇总入卡",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "migrated",
+          "label": "历史汇总入卡",
+          "repairRounds": null,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "migrated"
+          }
+        }
+      },
+      {
+        "no": "audit-workflow",
+        "date": "2026-12-12",
+        "category": "天枢设置",
+        "status": "待交叉审核",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "pending_review",
+          "label": "待交叉审核",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": false,
+          "card": {
+            "state": "none",
+            "closeMode": ""
+          }
+        }
+      },
+      {
+        "no": "close-scheduling",
+        "date": "2026-12-08",
+        "category": "天枢设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "cloud-reporting",
+        "date": "",
+        "category": "Agent 设置",
+        "status": "历史汇总入卡",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "migrated",
+          "label": "历史汇总入卡",
+          "repairRounds": null,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "migrated"
+          }
+        }
+      },
+      {
+        "no": "project-archive",
+        "date": "",
+        "category": "天枢设置",
+        "status": "历史汇总入卡",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "migrated",
+          "label": "历史汇总入卡",
+          "repairRounds": null,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "migrated"
+          }
+        }
+      },
+      {
+        "no": "agent-tools",
+        "date": "2026-12-12",
+        "category": "天枢设置",
+        "status": "事项卡与审核证据不一致",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "invalid",
+          "label": "事项卡与审核证据不一致",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": false,
+          "card": {
+            "state": "invalid",
+            "closeMode": ""
+          }
+        }
+      },
+      {
+        "no": "agent-hud-usage",
+        "date": "2026-12-12",
+        "category": "电脑设置",
+        "status": "事项卡与审核证据不一致",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "invalid",
+          "label": "事项卡与审核证据不一致",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": false,
+          "card": {
+            "state": "invalid",
+            "closeMode": ""
+          }
+        }
+      },
+      {
+        "no": "laptop-dsh-qwen-paths",
+        "date": "2026-11-19",
+        "category": "电脑设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 1,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "dsh-price-phase-sidebar",
+        "date": "2026-11-19",
+        "category": "Agent 设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "laptop-codex-runtime-paths",
+        "date": "2026-11-19",
+        "category": "Agent 设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 1,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "codex-computer-use",
+        "date": "2026-12-02",
+        "category": "Agent 设置",
+        "status": "审核通过 · 已入卡",
+        "verified": true,
+        "returned": false,
+        "workflow": {
+          "state": "approved",
+          "label": "审核通过 · 已入卡",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": true,
+          "card": {
+            "state": "stored",
+            "closeMode": "reviewed"
+          }
+        }
+      },
+      {
+        "no": "laptop-agent-storage-policy",
+        "date": "2026-12-12",
+        "category": "天枢设置",
+        "status": "待交叉审核",
+        "verified": false,
+        "returned": false,
+        "workflow": {
+          "state": "pending_review",
+          "label": "待交叉审核",
+          "repairRounds": 0,
+          "maxRepairRounds": 2,
+          "eligibleForCard": false,
+          "card": {
+            "state": "none",
+            "closeMode": ""
+          }
+        }
+      }
+    ]
+  },
+  "workload": {
+    "days": [
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12"
+    ],
+    "actors": [
+      "assistant",
+      "content",
+      "game",
+      "intel",
+      "invest",
+      "knowledge",
+      "product"
+    ],
+    "matrix": {
+      "2026-11-29": {
+        "game": 2,
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 5,
+        "product": 2,
+        "knowledge": 2
+      },
+      "2026-11-30": {
+        "game": 2,
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 5,
+        "product": 2,
+        "knowledge": 4
+      },
+      "2026-12-01": {
+        "invest": 2,
+        "content": 2,
+        "assistant": 2,
+        "intel": 2,
+        "knowledge": 2
+      },
+      "2026-12-02": {
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 3,
+        "knowledge": 2
+      },
+      "2026-12-03": {
+        "invest": 2,
+        "content": 2,
+        "assistant": 2,
+        "intel": 2,
+        "knowledge": 2
+      },
+      "2026-12-04": {
+        "invest": 2,
+        "content": 2,
+        "assistant": 2,
+        "intel": 2,
+        "knowledge": 2
+      },
+      "2026-12-05": {
+        "game": 3,
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 6,
+        "product": 3,
+        "knowledge": 3
+      },
+      "2026-12-06": {
+        "game": 2,
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 5,
+        "product": 2,
+        "knowledge": 2
+      },
+      "2026-12-07": {
+        "game": 2,
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 5,
+        "product": 2,
+        "knowledge": 4
+      },
+      "2026-12-08": {
+        "game": 2,
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 5,
+        "product": 2,
+        "knowledge": 4
+      },
+      "2026-12-09": {
+        "game": 2,
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 5,
+        "product": 2,
+        "knowledge": 3
+      },
+      "2026-12-10": {
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 3,
+        "knowledge": 2
+      },
+      "2026-12-11": {
+        "invest": 3,
+        "content": 3,
+        "assistant": 3,
+        "intel": 3,
+        "knowledge": 2
+      },
+      "2026-12-12": {
+        "game": 1,
+        "invest": 2,
+        "content": 2,
+        "assistant": 2,
+        "intel": 3,
+        "product": 1,
+        "knowledge": 1
+      }
+    }
+  }
+}

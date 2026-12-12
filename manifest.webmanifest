@@ -1,0 +1,23 @@
+{
+  "name": "天枢",
+  "short_name": "天枢",
+  "description": "天枢全域主脑指挥与协同看板",
+  "start_url": "/#cmd",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png?v=20261208-d72c",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.png?v=20261025-shanxi-full",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
